@@ -1,0 +1,21 @@
+name: Monthly Supply-Chain Audit
+
+on:
+  schedule:
+    - cron: '0 12 1 * *'
+  workflow_dispatch:
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run exposed-repo audit
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          bash automation/audit-exposed-repos.sh \
+            --owner YOUR_OWNER \
+            --visibility private

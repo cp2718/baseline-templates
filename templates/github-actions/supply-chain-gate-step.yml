@@ -1,0 +1,9 @@
+# Copy one block into each CI job after checkout.
+
+# npm repositories
+- name: Supply-chain IOC gate
+  run: npm run security:check
+
+# non-npm repositories
+- name: Supply-chain IOC gate
+  run: bash scripts/check-supply-chain-iocs.sh
